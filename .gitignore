@@ -1,0 +1,11 @@
+# OS 자동 생성 파일
+Thumbs.db
+.DS_Store
+
+# 에디터 / 도구 설정
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# 비밀 정보
+.env
