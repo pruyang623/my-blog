@@ -472,6 +472,92 @@ main {
   font-weight: 700;
 }
 
+/* ===== 미니 웹앱 카드 ===== */
+.apps {
+  margin-top: var(--space-6);
+}
+.section-title {
+  display: inline-block;
+  margin: 0 0 var(--space-4);
+  padding: 0.2rem 0.8rem;
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.app-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-5);
+}
+.app-card {
+  display: grid;
+  background: var(--surface);
+  color: var(--text);
+  border: var(--line) solid var(--border);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+.app-card:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-hover);
+}
+.app-thumb {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: var(--line) solid var(--border);
+}
+.app-body {
+  padding: var(--space-3);
+}
+.app-body h3 {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(2rem, 8vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.app-body p {
+  margin: 0 0 var(--space-3);
+  max-width: 52ch;
+}
+.app-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.app-card:focus-visible {
+  outline: var(--line) solid var(--link);
+  outline-offset: 4px;
+}
+@media (min-width: 600px) {
+  .app-card { grid-template-columns: 220px 1fr; }
+  .app-thumb {
+    height: 100%;
+    min-height: 220px;
+    border-bottom: 0;
+    border-right: var(--line) solid var(--border);
+  }
+  .app-body { padding: var(--space-4); align-self: center; }
+}
+
 /* ===== 글 상세 ===== */
 .article-header {
   padding-bottom: var(--space-4);
