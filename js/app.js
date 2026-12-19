@@ -55,7 +55,8 @@ async function initList() {
   const params = new URLSearchParams(location.search);
   const tag = params.get("tag");
   try {
-    let posts = await loadIndex();
+    const all = await loadIndex();
+    let posts = all;
     const filterBar = $("#filter");
     if (tag) {
       posts = posts.filter((p) => (p.tags || []).includes(tag));
@@ -70,10 +71,15 @@ async function initList() {
 
     const ul = el("ul", { class: "post-list" });
     for (const p of posts) {
+      // 번호는 전체 글 기준(가장 오래된 글이 01)
+      const no = String(all.length - all.indexOf(p)).padStart(2, "0");
       const card = el("li", { class: "post-card" }, [
-        el("h2", {}, el("a", { href: `post.html?slug=${encodeURIComponent(p.slug)}`, text: p.title })),
-        el("p", { text: p.summary || "" }),
-        el("div", { class: "meta" }, [el("time", { datetime: p.date, text: formatDate(p.date) }), tagList(p.tags)]),
+        el("span", { class: "idx", "aria-hidden": "true", text: no }),
+        el("div", { class: "card-body" }, [
+          el("h2", {}, el("a", { href: `post.html?slug=${encodeURIComponent(p.slug)}`, text: p.title })),
+          el("p", { text: p.summary || "" }),
+          el("div", { class: "meta" }, [el("time", { datetime: p.date, text: formatDate(p.date) }), tagList(p.tags)]),
+        ]),
       ]);
       ul.append(card);
     }
@@ -101,17 +107,19 @@ async function initPost() {
       el("header", { class: "article-header" }, [
         el("a", { class: "back-link", href: "index.html", text: "← 글 목록" }),
         el("h1", { text: title }),
-        el("div", { class: "meta" }, [
-          meta.date ? el("time", { datetime: meta.date, text: formatDate(meta.date) }) : null,
-          el("span", { text: `읽는 시간 약 ${minutes}분` }),
-        ]),
-        tagList(Array.isArray(meta.tags) ? meta.tags : []),
       ]),
+    ]);
+
+    const tags = Array.isArray(meta.tags) ? meta.tags : [];
+    const info = el("dl", { class: "article-meta" }, [
+      meta.date ? metaItem("날짜", el("time", { datetime: meta.date, text: formatDate(meta.date) })) : null,
+      metaItem("읽는 시간", document.createTextNode(`약 ${minutes}분`)),
+      tags.length ? metaItem("태그", tagList(tags)) : null,
     ]);
 
     const prose = el("div", { class: "prose" });
     prose.innerHTML = render(body); // render()가 모든 텍스트를 이스케이프한다
-    article.append(prose);
+    article.append(el("div", { class: "article-layout" }, [info, prose]));
 
     // 이전/다음 글 (목록은 최신순)
     const idx = posts.findIndex((p) => p.slug === slug);
@@ -128,6 +136,10 @@ async function initPost() {
   } catch (err) {
     showState(`${err.message} 로컬 서버(python -m http.server)로 실행했는지 확인하세요.`);
   }
+}
+
+function metaItem(label, valueNode) {
+  return el("div", { class: "meta-item" }, [el("dt", { text: label }), el("dd", {}, valueNode)]);
 }
 
 function navLink(post, label, cls) {

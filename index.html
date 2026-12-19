@@ -29,11 +29,17 @@
       </button>
     </div>
   </header>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>WRITE ✦ READ ✦ REPEAT ✦ WRITE ✦ READ ✦ REPEAT ✦ WRITE ✦ READ ✦ REPEAT ✦ WRITE ✦ READ ✦ REPEAT ✦</span>
+      <span>WRITE ✦ READ ✦ REPEAT ✦ WRITE ✦ READ ✦ REPEAT ✦ WRITE ✦ READ ✦ REPEAT ✦ WRITE ✦ READ ✦ REPEAT ✦</span>
+    </div>
+  </div>
 
   <main>
     <div class="container">
       <section class="page-intro">
-        <h1>안녕하세요 😊</h1>
+        <h1><span class="outline">안녕</span>하세요 😊</h1>
         <p>마크다운으로 쓰고, 브라우저에서 바로 읽는 블로그입니다.</p>
         <div class="filter-bar" id="filter" hidden></div>
       </section>
@@ -44,7 +50,10 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">© My Blog</div>
+    <div class="container">
+      <p class="footer-big" aria-hidden="true">My Blog</p>
+      <p>© My Blog</p>
+    </div>
   </footer>
 
   <script type="module" src="js/app.js"></script>
